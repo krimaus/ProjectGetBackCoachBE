@@ -67,7 +67,11 @@ async def create_practice_service(
     user_ids = (await session.execute(stmt)).scalars().all()
 
     session.add_all(
-        AttendanceEntry(practice_id=practice.id, user_id=uid) for uid in user_ids
+        AttendanceEntry(
+            practice_id=practice.id,
+            user_id=uid
+        )
+        for uid in user_ids
     )
 
     await session.commit()

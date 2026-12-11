@@ -1,7 +1,7 @@
 from typing import Literal
 from uuid import UUID
 
-from pydantic import UUID4, BaseModel
+from pydantic import BaseModel
 
 from app.db_layer.orm_models.enums.user_role_enum import UserRoleEnum
 
@@ -14,7 +14,7 @@ from app.db_layer.orm_models.enums.user_role_enum import UserRoleEnum
 #         frozen = False
 
 class TeamItem(BaseModel):
-    id: UUID4
+    id: UUID
     name: str
     
 class CreateTeamInput(BaseModel):
