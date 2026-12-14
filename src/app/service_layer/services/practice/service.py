@@ -169,7 +169,7 @@ async def mark_actual_attendance_service(
     practice_id: UUID,
     payload: MarkActualAttendanceInput,
 ) -> list[AttendanceEntry]:
-    practice_stmt = select(Practice.id).where(
+    practice_stmt = select(Practice).where(
         Practice.id == practice_id,
         Practice.team_id == team_id,
     )
@@ -177,7 +177,7 @@ async def mark_actual_attendance_service(
     if practice is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, detail="Practice not found")
     
-    if practice.end_date > dt.datetime.now(dt.timezone.utc):
+    if practice.end_time > dt.datetime.now(dt.timezone.utc):
         raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, detail="Practice not finished")
 
     if not payload.entries:

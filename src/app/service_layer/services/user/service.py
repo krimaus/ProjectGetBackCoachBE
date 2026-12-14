@@ -309,14 +309,14 @@ async def get_user_membership_requests_service(session: AsyncSession, user_id: u
     if invite_status == InviteStatus.ACTIVE:
         stmt = stmt.where(
             or_(
-                Invite.player_consent is None,
-                Invite.team_consent is None
+                Invite.player_consent == None,
+                Invite.team_consent == None
             )
         )
-    elif invite_status== InviteStatus.RESOLVED:
+    elif invite_status == InviteStatus.RESOLVED:
         stmt = stmt.where(
-            Invite.player_consent is not None,
-            Invite.team_consent is not None
+            Invite.player_consent != None,
+            Invite.team_consent != None
         )
     
     result = await session.execute(stmt)
